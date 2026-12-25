@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index one the unique factor is the zeroth Lean prime, which is 2.",
+      "clause": "product",
+      "conclusion": "The Lean product includes the last prime exactly once and excludes every later prime.",
+      "definitions": "The primorial is the product of the first n actual primes under the one-based convention in both languages.",
+      "dependencies": "Mathlib Nat.nth identifies the ordered enumeration of primes and Finset.range enumerates precisely the required indices.",
+      "hypotheses": "The parent claims all use n at least one, either explicitly or through a finite index or inclusive sum.",
+      "nonvacuity": "There are infinitely many primes, so every factor in the specified finite product is defined.",
+      "quantifiers": "For each admitted positive index n, the zero-based prime index runs through exactly 0 to n minus 1.",
+      "scope_and_credit": "The primorial convention is the one used on source lines five and six and in the linked A002110.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The boundary index one gives the surviving candidate the divisor one. At index three the excluded endpoint is 5.",
+      "clause": "cutoff",
+      "conclusion": "The encoded condition is a strict upper bound, so the last prime itself is excluded.",
+      "definitions": "Finset.range of lastPrime enumerates zero through the last prime minus one and the separate positivity guard discards zero.",
+      "dependencies": "Mathlib mem_range identifies list membership with a strict bound, and nth at n minus one implements the correct prime.",
+      "hypotheses": "The input index is positive and the denominator candidate must be positive by the guard in the same filter.",
+      "nonvacuity": "The permitted interval always contains one because the last prime is at least two.",
+      "quantifiers": "The candidate divisor variable ranges over naturals below the last prime at each positive index.",
+      "scope_and_credit": "The strict cutoff occurs in both source descriptions and in the earlier least-divisor formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded by positivity, and one is retained by divisibility at every positive index.",
+      "clause": "divisor",
+      "conclusion": "Each admissible squarefree integer is counted as a divisor and every admitted divisor is squarefree.",
+      "definitions": "The positive divisors predicate means d is positive and divides the squarefree product primeProduct n.",
+      "dependencies": "The equivalence follows from squarefree_primorial and Squarefree.dvd_primorial; I independently checked the indexed bridge in Lean.",
+      "hypotheses": "Squarefreeness and the strict cutoff together imply divisibility, since every prime factor of d belongs to the product.",
+      "nonvacuity": "One is a positive divisor of the primorial for every n and is in the allowed range.",
+      "quantifiers": "For each candidate in the finite range this clause tests positive divisibility of the indexed primorial.",
+      "scope_and_credit": "The squarefree formula in A395412 lines five and six is preserved by the divisibility formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At indices one and two this gives 3 and the pair 7,5, agreeing with the published examples.",
+      "clause": "sum",
+      "conclusion": "Mathlib Nat.Prime tests standard primality of the sum. The result counts one term for each qualifying divisor.",
+      "definitions": "The complementary divisor is the exact quotient P_n divided by d, and the candidate is their sum.",
+      "dependencies": "Distinct eligible divisors give distinct sums because equality for distinct divisors would force their product to equal the primorial.",
+      "hypotheses": "The positive-divisor guard guarantees that natural-number division computes an exact quotient rather than a truncated one.",
+      "nonvacuity": "The exact eligible candidates can contain prime sums, as the explicit first row witnesses.",
+      "quantifiers": "For each eligible divisor at each positive index the target tests one candidate sum.",
+      "scope_and_credit": "Source lines five and six separately give the prime-sum function and its distinct-value description.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first row is 1 and the thirty-third row is 3, matching both block endpoints.",
+      "clause": "row0",
+      "conclusion": "The corresponding 33 exact independently computed counts agree with the source block.",
+      "definitions": "The first literal Lean block is the exact list from source line two.",
+      "dependencies": "The defining list and index relation tie this block to the source's first count, not to input index zero.",
+      "hypotheses": "The 33 entries are interpreted as counts for the same primorial-divisor rule as the complete table.",
+      "nonvacuity": "The first block includes 33 indices and its first example was independently recomputed as well.",
+      "quantifiers": "This block occupies one-based indices 1 through 33 with every row included in order.",
+      "scope_and_credit": "OEIS revision nine includes this initial data and current line two contains its exact final-edition rendering.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices 34 and 65 give 7 and 4 respectively, so both boundaries join at the expected positions.",
+      "clause": "row1",
+      "conclusion": "The exact independently computed counts agree with all 32 entries in this block.",
+      "definitions": "The second literal Lean block is the exact list from source line three.",
+      "dependencies": "The previous block contains exactly 33 counts. The zero-based list index is translated by one for the source.",
+      "hypotheses": "The block is interpreted as natural counts from the same fixed cutoff and prime-sum filter.",
+      "nonvacuity": "The middle 32 indices are present in the frozen list and were each tested independently.",
+      "quantifiers": "This block occupies one-based indices 34 through 65 with no skipped indices.",
+      "scope_and_credit": "Source line three fixes this block of the recorded 84 counts and the table attributes it to the original entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The block begins with 11 at index 66 and ends with 4 at index 84, where the last prime is 433.",
+      "clause": "row2",
+      "conclusion": "All 19 counts match the independent exact computation. Later b-file rows are outside this target.",
+      "definitions": "The final literal Lean block is the exact list from source line four.",
+      "dependencies": "The first two blocks contain 65 entries. Adding these 19 yields the explicit final list length of 84.",
+      "hypotheses": "The block retains the same defining divisor and primality tests as the preceding two blocks.",
+      "nonvacuity": "All 19 indices are represented and the final index has 263 eligible candidate divisors before primality.",
+      "quantifiers": "This block occupies one-based indices 66 through 84, where the printed list ends.",
+      "scope_and_credit": "The final count block is bound to source line four, separate from the later linked extended table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite index zero maps to index one and finite index 83 maps to index eighty-four, so neither boundary is shifted.",
+      "clause": "index",
+      "conclusion": "It asserts equality to every recorded count using exact natural cardinality and excludes omitted or extra rows.",
+      "definitions": "The formula tests primeSumCount at the zero-based index plus one and uses the corresponding List.get value.",
+      "dependencies": "The source offset is 1,2, where the first number sets the index and the second refers to the first count exceeding one.",
+      "hypotheses": "The explicit list length condition fixes the complete stated scope. Divisor and primality conditions are inherited from the definition.",
+      "nonvacuity": "The fixed list has 84 entries. All have matching exact counts in the independent run.",
+      "quantifiers": "The universal variable is a finite index into all 84 entries of the fixed list.",
+      "scope_and_credit": "The source primary attribution and independent later computational audit are kept separate for the finite result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f645721acc20f253be062eab7ddb7900233ad2f52146626ca1fcfff35fa91e80",
+  "repository": "lean4human/L4H-20261225-172938-9105-RocchelliPrimorialPrimeCounts",
+  "reviewer_operation": "site-review-Fftze8OZ3jSlmCH_N5LYhZrZYnmwfUmY2IM-wo8zmaI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The table, its definition and its starting offset match the three frozen data lines and the first two descriptions. I checked the three blocks against 84 independently reproduced exact counts. The displayed English and Chinese sequences and the Lean list have the same length, contents and one-based input translation.",
+  "source_digest": "12efc7016cd77cd811bd937ab173d14ce6254aef62ef5777f1e760556b76384c",
+  "target_id": "proposition"
+}

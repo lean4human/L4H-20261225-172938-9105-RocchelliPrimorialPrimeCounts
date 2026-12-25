@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "n-th primorial",
+      "id": "product",
+      "lean_fragment": "∏ i ∈ Finset.range n, Nat.nth Nat.Prime i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d<prime(n)",
+      "id": "cutoff",
+      "lean_fragment": "Finset.range (lastPrime n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "divisor of P(n)",
+      "id": "divisor",
+      "lean_fragment": "0 < d ∧ d ∣ primeProduct n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d + P(n)/d",
+      "id": "sum",
+      "lean_fragment": "Nat.Prime (primeProduct n / d + d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1,2,3,5,5,5,5,2,5,7,4,7,4,6,10,3,3,5,10,6,8,5,8,7,9,5,7,8,9,3,3,6,3,",
+      "id": "row0",
+      "lean_fragment": "1,2,3,5,5,5,5,2,5,7,4,7,4,6,10,3,3,5,10,6,8,5,8,7,9,5,7,8,9,3,3,6,3,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "7,6,10,6,5,5,13,6,8,3,6,1,6,10,8,7,7,9,8,9,7,8,2,4,6,6,6,7,7,9,8,4,",
+      "id": "row1",
+      "lean_fragment": "7,6,10,6,5,5,13,6,8,3,6,1,6,10,8,7,7,9,8,9,7,8,2,4,6,6,6,7,7,9,8,4,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "11,9,4,7,5,5,10,5,8,6,10,12,5,6,8,8,9,7,4",
+      "id": "row2",
+      "lean_fragment": "11,9,4,7,5,5,10,5,8,6,10,12,5,6,8,8,9,7,4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = number",
+      "id": "index",
+      "lean_fragment": "∀ i : Fin primeSumTable.length, primeSumCount (i.val + 1) = primeSumTable.get i",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-616fa217b64b14b388abf116b031dbad63516243",
+  "reading": {
+    "en": {
+      "contribution": "The counts include every qualifying divisor and exclude every other candidate in the stated interval.",
+      "credit": "Alain Rocchelli supplied the printed list in April 2026. Michael S. Branicky supplied the first eight hundred terms of the linked table. Carlos Rivera extended that table to two thousand.",
+      "motivation": "How many of the small divisors of each of the first eighty four primorials give prime sums?",
+      "statement": "For $n\\ge1$ let $p_n$ be the $n$th prime, with $p_1=2$, and put $P_n=\\prod_{j=1}^n p_j$. Let $a(n)$ count positive divisors $d$ of $P_n$ with $d<p_n$ for which $P_n/d+d$ is prime.\n\nThe first $84$ counts, in order, are\n\n$(a(1),\\ldots,a(12))=(1, 2, 3, 5, 5, 5, 5, 2, 5, 7, 4, 7)$  \n$(a(13),\\ldots,a(24))=(4, 6, 10, 3, 3, 5, 10, 6, 8, 5, 8, 7)$  \n$(a(25),\\ldots,a(36))=(9, 5, 7, 8, 9, 3, 3, 6, 3, 7, 6, 10)$  \n$(a(37),\\ldots,a(48))=(6, 5, 5, 13, 6, 8, 3, 6, 1, 6, 10, 8)$  \n$(a(49),\\ldots,a(60))=(7, 7, 9, 8, 9, 7, 8, 2, 4, 6, 6, 6)$  \n$(a(61),\\ldots,a(72))=(7, 7, 9, 8, 4, 11, 9, 4, 7, 5, 5, 10)$  \n$(a(73),\\ldots,a(84))=(5, 8, 6, 10, 12, 5, 6, 8, 8, 9, 7, 4)$",
+      "title": "Initial counts of prime sums of complementary primorial divisors"
+    },
+    "zh": {
+      "contribution": "初表给出每个下标处所有合格因数的个数，也要求排除该范围内的其他候选。",
+      "credit": "Alain Rocchelli 于 2026 年 4 月给出正文中的初表。Michael S. Branicky 提供附表前八百项，Carlos Rivera 将附表延伸至两千项。",
+      "motivation": "前八十四个素数阶乘分别有多少个小因数能给出素数和？",
+      "statement": "设 $p_n$ 是第 $n$ 个素数，其中 $p_1=2$。对 $n\\ge1$，令 $P_n=\\prod_{j=1}^n p_j$。记 $a(n)$ 为满足 $d<p_n$ 且 $P_n/d+d$ 为素数的 $P_n$ 的正因数 $d$ 的个数。\n\n前 $84$ 项的计数依次如下。\n\n$(a(1),\\ldots,a(12))=(1, 2, 3, 5, 5, 5, 5, 2, 5, 7, 4, 7)$  \n$(a(13),\\ldots,a(24))=(4, 6, 10, 3, 3, 5, 10, 6, 8, 5, 8, 7)$  \n$(a(25),\\ldots,a(36))=(9, 5, 7, 8, 9, 3, 3, 6, 3, 7, 6, 10)$  \n$(a(37),\\ldots,a(48))=(6, 5, 5, 13, 6, 8, 3, 6, 1, 6, 10, 8)$  \n$(a(49),\\ldots,a(60))=(7, 7, 9, 8, 9, 7, 8, 2, 4, 6, 6, 6)$  \n$(a(61),\\ldots,a(72))=(7, 7, 9, 8, 4, 11, 9, 4, 7, 5, 5, 10)$  \n$(a(73),\\ldots,a(84))=(5, 8, 6, 10, 12, 5, 6, 8, 8, 9, 7, 4)$",
+      "title": "素数阶乘互补因数和为素数的计数初表"
+    }
+  },
+  "repository": "lean4human/L4H-20261225-172938-9105-RocchelliPrimorialPrimeCounts",
+  "review_scope": {
+    "boundary_cases": "Index one has product two and one admissible divisor. The last index is eighty four.",
+    "correspondence": {
+      "conclusion": "Each divisor count is exactly the listed value.",
+      "correspondence": "The list has length eighty four. Position zero is compared at index one, and each position is shifted by one. Every divisor below the final prime is included in the filter.",
+      "definitions": "One based prime indices. A product over zero based prime positions gives the same primorial. Every divisor is squarefree because the primes in that product are distinct. Conversely every positive squarefree integer below the last prime divides the product since all its prime factors precede the last prime.",
+      "hypotheses": "The indices are one through eighty four inclusive.",
+      "reviewer": "site-review-Fftze8OZ3jSlmCH_N5LYhZrZYnmwfUmY2IM-wo8zmaI",
+      "scope": "Index one has product two and one admissible divisor. The last index is eighty four.",
+      "source_statement": "For $n\\ge1$ let $p_n$ be the $n$th prime, with $p_1=2$, and put $P_n=\\prod_{j=1}^n p_j$. Let $a(n)$ count positive divisors $d$ of $P_n$ with $d<p_n$ for which $P_n/d+d$ is prime.\n\nThe first $84$ counts, in order, are\n\n$(a(1),\\ldots,a(12))=(1, 2, 3, 5, 5, 5, 5, 2, 5, 7, 4, 7)$  \n$(a(13),\\ldots,a(24))=(4, 6, 10, 3, 3, 5, 10, 6, 8, 5, 8, 7)$  \n$(a(25),\\ldots,a(36))=(9, 5, 7, 8, 9, 3, 3, 6, 3, 7, 6, 10)$  \n$(a(37),\\ldots,a(48))=(6, 5, 5, 13, 6, 8, 3, 6, 1, 6, 10, 8)$  \n$(a(49),\\ldots,a(60))=(7, 7, 9, 8, 9, 7, 8, 2, 4, 6, 6, 6)$  \n$(a(61),\\ldots,a(72))=(7, 7, 9, 8, 4, 11, 9, 4, 7, 5, 5, 10)$  \n$(a(73),\\ldots,a(84))=(5, 8, 6, 10, 12, 5, 6, 8, 8, 9, 7, 4)$"
+    },
+    "dependencies": "Natural primes in increasing order, products, divisibility, integer division and finite cardinalities.",
+    "domains": "One based prime indices. A product over zero based prime positions gives the same primorial. Every divisor is squarefree because the primes in that product are distinct. Conversely every positive squarefree integer below the last prime divides the product since all its prime factors precede the last prime.",
+    "nonvacuity": "At index three the product is thirty. The divisors one, two and three give thirty one, seventeen and thirteen.",
+    "preparer": "site-publication-616fa217b64b14b388abf116b031dbad63516243",
+    "reviewer": "site-review-Fftze8OZ3jSlmCH_N5LYhZrZYnmwfUmY2IM-wo8zmaI",
+    "source_sha256": "12efc7016cd77cd811bd937ab173d14ce6254aef62ef5777f1e760556b76384c",
+    "target_digest": "987779b6de3a7b506130ce29d3db1e2b204a5f26a298ab05655d38417e6c9bcc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alain Rocchelli"
+    ],
+    "locator": "Alain Rocchelli, OEIS A395412, revision forty seven, lines two through six, first eighty four terms and both descriptions. The offset is on line twenty nine.",
+    "path": "README.md",
+    "prior_credit": "Alain Rocchelli supplied the printed list in April 2026. Michael S. Branicky supplied the first eight hundred terms of the linked table. Carlos Rivera extended that table to two thousand.",
+    "revision": "616fa217b64b14b388abf116b031dbad63516243",
+    "sha256": "12efc7016cd77cd811bd937ab173d14ce6254aef62ef5777f1e760556b76384c"
+  },
+  "source_digest": "12efc7016cd77cd811bd937ab173d14ce6254aef62ef5777f1e760556b76384c",
+  "sources": {
+    "README.md": {
+      "sha256": "12efc7016cd77cd811bd937ab173d14ce6254aef62ef5777f1e760556b76384c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Nat.Nth\nimport Mathlib.Data.Finset.Range\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\nnoncomputable def lastPrime (n : ℕ) : ℕ :=\n  Nat.nth Nat.Prime (n - 1)\n\nnoncomputable def primeProduct (n : ℕ) : ℕ :=\n  ∏ i ∈ Finset.range n, Nat.nth Nat.Prime i\n\nnoncomputable def primeSumCount (n : ℕ) : ℕ :=\n  ((Finset.range (lastPrime n)).filter fun d =>\n    0 < d ∧ d ∣ primeProduct n ∧ Nat.Prime (primeProduct n / d + d)).card\n\ndef primeSumTable : List ℕ :=\n  [1,2,3,5,5,5,5,2,5,7,4,7,4,6,10,3,3,5,10,6,8,5,8,7,9,5,7,8,9,3,3,6,3,\n   7,6,10,6,5,5,13,6,8,3,6,1,6,10,8,7,7,9,8,9,7,8,2,4,6,6,6,7,7,9,8,4,\n   11,9,4,7,5,5,10,5,8,6,10,12,5,6,8,8,9,7,4]\n\ndef wishpool_target_prop : Prop :=\n  primeSumTable.length = 84 ∧\n  ∀ i : Fin primeSumTable.length, primeSumCount (i.val + 1) = primeSumTable.get i\n",
+    "state": "preparing",
+    "target_digest": "987779b6de3a7b506130ce29d3db1e2b204a5f26a298ab05655d38417e6c9bcc"
+  },
+  "target_id": "proposition"
+}
